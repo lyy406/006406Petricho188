@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Petrichor</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-touch-fullscreen" content="yes">
+    <link rel="preload" as="image" href="https://pic.imgdd.cc/i/034uW1I5gtNHrC7MU32kNU.jpg" fetchpriority="high">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://pic.imgdd.cc/i/034uW1I5gtNHrC7MU32kNU.jpg">
+    <script>
+      // 在页面开始加载时就把自定义桌面图标写进 apple-touch-icon（iOS 的分享面板 / 添加到主屏幕在加载时读取它，等 JS 跑完就晚了）
+      (function () {
+        try {
+          var c = JSON.parse(localStorage.getItem('mono_ai_home_icon_v1') || 'null');
+          if (c && c.mode === 'custom' && c.customUrl) {
+            var l = document.querySelector('link[rel="apple-touch-icon"]');
+            if (l) l.setAttribute('href', c.customUrl);
+            var p = document.querySelector('link[rel="preload"][as="image"]');
+            if (p) p.parentNode.removeChild(p);
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script>
+      // 美化 → 整体大小：在首屏渲染前就把视口缩放套上，避免先闪一下 100% 再变
+      (function () {
+        try {
+          var sc = parseFloat(localStorage.getItem('mono_ui_scale_v1') || '');
+          if (!(sc >= 0.7 && sc <= 1.3) || Math.abs(sc - 1) < 0.005) return;
+          if (window.matchMedia && window.matchMedia('(orientation: landscape)').matches) return;
+          var base = Math.min(screen.width, screen.height) || window.innerWidth;
+          var m = document.querySelector('meta[name="viewport"]');
+          if (m) m.setAttribute('content', 'width=' + Math.round(base / sc) + ', initial-scale=' + sc.toFixed(3) + ', minimum-scale=' + sc.toFixed(3) + ', maximum-scale=' + sc.toFixed(3) + ', user-scalable=no, viewport-fit=cover');
+        } catch (e) {}
+      })();
+    </script>
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <style>html,body{background:#fff}@media (prefers-color-scheme:dark){html,body{background:#000}}</style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

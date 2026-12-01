@@ -1,0 +1,26 @@
+# Netlify 部署配置：静态前端 + 两个 Function（音乐接口、扩展接口转发）
+# Netlify 不会运行 server.ts / Vercel 的 api/ 目录，所以 /api/mp 和 /api/ext-proxy 在这里单独做成 Function。
+[build]
+  command = "npx vite build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[functions]
+  node_bundler = "esbuild"
+
+# 音乐（网易云 / QQ 音乐）：/api/mp/<action> → mp Function
+[[redirects]]
+  from = "/api/mp/:action"
+  to = "/.netlify/functions/mp?action=:action"
+  status = 200
+  force = true
+
+# 扩展 API 通用转发（向量记忆 / MiniMax / 生图）
+[[redirects]]
+  from = "/api/ext-proxy"
+  to = "/.netlify/functions/ext-proxy"
+  status = 200
+  force = true

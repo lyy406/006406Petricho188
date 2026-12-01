@@ -1,0 +1,6 @@
+{
+  "name": "Petrichor",
+  "description": "简洁极简黑白UI的移动端桌面与聊天应用",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
